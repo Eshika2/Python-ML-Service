@@ -71,3 +71,17 @@ def register_team_routes(app):
             return jsonify({"error": f"Missing field: {str(e)}"}), 400
         except Exception as e:
             return jsonify({"error": str(e)}), 500
+        
+    @app.route("/api/team/teams", methods=["GET"])
+    def get_team_teams():
+        teams = sorted(
+            set(data["batting_team"].dropna().astype(str).str.strip().unique()).union(
+                set(data["bowling_team"].dropna().astype(str).str.strip().unique())
+            )
+        )
+
+        return jsonify({
+            "teams": teams,
+            "count": len(teams)
+        })
+    
